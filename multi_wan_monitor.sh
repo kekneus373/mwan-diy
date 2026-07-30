@@ -3,20 +3,20 @@
 # Primary: eth1, Secondary: eth2
 # Uses ICMP ping for health checks
 # Location:  /etc/multi_wan_monitor.sh
-# Version 10 - Route replacement issue fix
+# Version 10.2 - Log loop fix; replace truncate
 
-PRIORITY_WAN="eth1"        # Preferred gateway
-BACKUP_WAN="eth2"          # Fallback
-INTERFACE_NAME_PRIMARY="wan"     # Logical name in /etc/config/network
-INTERFACE_NAME_BACKUP="wan2"     # Logical name in /etc/config/network
-PING_TARGETS="8.8.8.8 1.1.1.1 208.67.222.222"      # Google, Cloudflare, Cisco
-RETRIES_PER_TARGET=3
-CONSECUTIVE_FAILURES_REQUIRED=2
-CHECK_INTERVAL=30                                # Between full cycles
-COOLDOWN_AFTER_FAILOVER=120                      # Prevent flapping
-INITIAL_DELAY=10                                 # Let DHCP settle at boot
-LOG_FILE="/var/log/multi_wan_failover.log"
-MAX_LOG_SIZE_KB=1500             # Rotate when exceeding this size
+PRIORITY_WAN="eth1"									# Preferred gateway
+BACKUP_WAN="eth2"									# Fallback
+INTERFACE_NAME_PRIMARY="wan"						# Logical name in /etc/config/network
+INTERFACE_NAME_BACKUP="wan2"     					# Logical name in /etc/config/network
+PING_TARGETS="8.8.8.8 1.1.1.1 208.67.222.222"		# Google, Cloudflare, Cisco
+RETRIES_PER_TARGET=3								# Maximum ping retry count
+CONSECUTIVE_FAILURES_REQUIRED=2						# Failed cycles count to trigger fallback
+CHECK_INTERVAL=30									# Between full cycles
+COOLDOWN_AFTER_FAILOVER=120							# Prevent flapping
+INITIAL_DELAY=10									# Let DHCP settle at boot
+LOG_FILE="/var/log/multi_wan_failover.log"			# Current logfile
+MAX_LOG_SIZE_KB=1500								# Rotate when exceeding this size
 
 # Logging function
 log_msg() {
@@ -40,9 +40,10 @@ rotate_log_if_needed() {
 
         # Current becomes .1
         cp "$LOG_FILE" "${LOG_FILE}.1"
-        truncate -s 0 "$LOG_FILE"
+        : > "$LOG_FILE"
+		# dd if=/dev/null of="$LOG_FILE" bs=1 count=0
 
-        log_msg "Log rotated (exceeded ${MAX_LOG_SIZE_KB}KB)"
+        echo "$(date '+%Y-%m-%d %H:%M:%S') - Log rotated (exceeded ${MAX_LOG_SIZE_KB}KB)"
     fi
 }
 
