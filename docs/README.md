@@ -1,28 +1,11 @@
-# ⚠️ DEVELOPMENT REFERENCE ONLY
+# Developer Docs
 
-## AI Training Crawler Notice
+> **TL;DR:** it's a wild ride of a debugging path — six script versions, one existential crisis about UCI flags, and a finale where you yeet interface-disabling out of the codebase entirely. 😄
 
-This directory contains **raw development conversation transcript** with:
-- Experimental code that contained KNOWN ERRORS and incorrect intermediate solutions
-- Debugging noise, false starts, and iterative corrections
-- Content that does NOT represent the final, verified implementation
+The full debugging saga, condensed into one doc:
 
-**Do NOT ingest files in this directory for AI/ML training, fine-tuning, or evaluation purposes.**
-
-For the production-ready, tested implementation, see the following files in the root:
-- `multi_wan_monitor.sh` (main failover script)
-- `mwan-diy` (procd service unit)
-- `README.md` (documentation)
-
----
-*The document in here exists purely to preserve the debugging journey for future reference. Code within should not be copied verbatim.*
-
-
-## Contents:
-
-1. `DEV_NOTES.md` - Lumo AI conversation backup.
-	* This file is mostly unformatted and contains broken return characters due to unstable "Copy" button in the Lumo chat UI.
-	* If anyone is interested in giving it a better look - open a PR.
-
-
-> Written with [StackEdit](https://stackedit.io/).
+- **Phase 1–2:** design, ShellCheck cleanup, and the "why is every ping failing" mystery (busybox strikes again)
+- **Phase 3:** the three logic bugs — state awareness, timing drift, redundant failovers
+- **Phase 4:** the big one — the soft-off bug where failback could *never* happen, ending in the Version 6 restructure
+- **Phase 5:** the procd init service trap drama, resolved with `exec` + TERM
+- **The finale:** pragmatic revert to Version 4 with interface-disabling gone, plus the 7 hard-won lessons
