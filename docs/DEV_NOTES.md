@@ -1,6 +1,6 @@
 # Multi-WAN Failover for OpenWRT — Complete Debugging Path
 
-*A consolidated summary of the full development journey behind the DIY multi-WAN failover script (project log: DEV_NOTES.md).*
+*A consolidated summary of the full development journey behind the DIY multi-WAN failover script (project log: [DEV_NOTES.md](https://gist.github.com/kekneus373/fffd6cc42a0aca9c5697016f0baaede3)).*
 
 ---
 
